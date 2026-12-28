@@ -46,7 +46,7 @@ details{border-bottom:1px solid var(--line);padding:10px 0}.scroll{overflow-x:au
 <script>const TOPICS=[
 {id:1,name:"Từ loại",sub:"Danh từ, động từ, tính từ"},
 {id:2,name:"Kiểu câu và dấu câu",sub:"Câu G, Đ, H · đã, đang, sẽ"},
-{id:3,name:"Nhân hoá, so sánh",sub:"Biện pháp tu từ"},
+{id:3,name:"Nhân hoá và so sánh",sub:"So sánh, nhân hoá, thành ngữ so sánh"},
 {id:4,name:"Chính tả",sub:"Âm đầu, vần, dấu thanh"},
 {id:5,name:"Vốn từ",sub:"Đồng nghĩa, trái nghĩa, ghép từ"},
 {id:6,name:"Tục ngữ, câu đố",sub:"Thành ngữ, nhân vật lịch sử"}];
@@ -223,6 +223,136 @@ function build(){const EX={1:[],2:[]},seen=new Set(),r=rng(20270107);
   EX[2].push(mix(L,r))}
  return EX}
 
+/* Chuyên đề 3: nhân hoá, so sánh. Sinh riêng, không làm đổi đề của CĐ1, CĐ2 */
+(()=>{const old=build;
+/* sự vật 1 | đặc điểm | từ so sánh | sự vật 2 */
+const SS=`Mặt trăng|tròn|như|cái đĩa
+Cánh đồng lúa|vàng óng|như|tấm thảm
+Mặt hồ|phẳng|như|tấm gương
+Đôi mắt bé|đen|như|hạt nhãn
+Lá bàng|đỏ|như|ngọn lửa
+Tiếng suối|trong|như|tiếng đàn
+Tóc bà|trắng|như|cước
+Bộ lông mèo|mượt|như|nhung
+Con đường làng|mềm mại|như|dải lụa
+Hoa phượng|đỏ rực|như|lửa
+Giọt sương|long lanh|như|viên ngọc
+Cánh diều|cong|như|lưỡi liềm
+Những đám mây|xốp|như|bông
+Tán bàng|xoè rộng|như|chiếc ô
+Quả bưởi|tròn|như|quả bóng
+Đôi tai voi|to|như|hai cái quạt
+Nước biển|xanh|như|ngọc bích
+Hạt mưa|trong|tựa|pha lê
+Dòng sông|lấp lánh|tựa|dải bạc
+Vầng trăng|cong|tựa|con thuyền
+Tiếng sáo|du dương|tựa|tiếng hát
+Sương sớm|trắng|tựa|khói
+Hàm răng bé|trắng đều|tựa|hạt bắp
+Cây cau|thẳng|tựa|cột nhà
+Mỏ chú gà con|vàng|như|màu nghệ
+Bắp tay bố|rắn chắc|như|gỗ lim
+Sóng biển|cao|như|ngọn núi
+Đêm ba mươi|tối|như|mực
+Hai má em bé|hồng|như|trái đào
+Cổ con cò|dài|như|ống sáo
+Ngôi sao|sáng|như|ngọn đèn
+Quả ớt|đỏ|như|son
+Lưng bà|cong|như|dấu hỏi
+Rễ đa|ngoằn ngoèo|như|con rắn
+Cầu vồng|rực rỡ|như|dải lụa
+Giọng cô giáo|ấm áp|như|lời ru
+Mặt biển|rộng|như|tấm thảm khổng lồ
+Bông gạo|đỏ|như|đốm lửa
+Cỏ non|xanh mượt|như|nhung
+Tiếng trống|giòn|như|tiếng sấm`.split("\n").map(l=>l.split("|"));
+/* câu | sự vật được nhân hoá (các cách trả lời) | cách: 0 gọi, 1 tả, 2 trò chuyện */
+const NH=`Chị gió dạo chơi khắp xóm.|gió|chị gió
+Ông mặt trời thức dậy sớm.|mặt trời|ông mặt trời
+Bác gà trống gọi cả làng dậy.|gà trống|bác gà trống|gà
+Cô mây đội mũ đi chơi.|mây|cô mây|đám mây
+Anh chổi rơm chăm chỉ quét nhà.|chổi rơm|chổi|anh chổi rơm
+Chú ong cần mẫn đi tìm mật.|ong|chú ong|con ong
+Bác đồng hồ nhắc em đi học.|đồng hồ|bác đồng hồ
+Cậu bút chì buồn thiu nằm một góc.|bút chì|cậu bút chì|cái bút chì
+Hàng tre thì thầm kể chuyện.|tre|hàng tre|cây tre
+Dòng sông ôm ấp xóm làng.|sông|dòng sông
+Vầng trăng theo em về nhà.|trăng|vầng trăng
+Mầm cây vươn vai tỉnh giấc.|mầm cây|mầm
+Chiếc cặp háo hức cùng em đến lớp.|cặp|chiếc cặp|cái cặp
+Ngọn đèn thức cùng em học bài.|đèn|ngọn đèn
+Bông hồng mỉm cười trong nắng.|bông hồng|hoa hồng|hồng
+Cây bàng giang tay che mát cho chúng em.|cây bàng|bàng
+Con đò lười biếng nằm ngủ trên bến.|con đò|đò
+Sóng biển nô đùa với bãi cát.|sóng|sóng biển
+Chị ong nâu bay đi từ sớm.|ong|chị ong|ong nâu|chị ong nâu
+Bác cần trục vươn cánh tay dài.|cần trục|bác cần trục
+Cô chim sâu khám bệnh cho cây.|chim sâu|cô chim sâu|chim
+Anh đom đóm xách đèn đi gác.|đom đóm|anh đom đóm
+Thím vịt bầu trò chuyện cùng đàn con.|vịt|vịt bầu|thím vịt|thím vịt bầu
+Chú lợn con nũng nịu đòi mẹ.|lợn|lợn con|chú lợn con
+Nàng xuân khoác áo mới cho khu vườn.|xuân|mùa xuân|nàng xuân
+Ông sấm cười vang trên trời.|sấm|ông sấm
+Cậu mèo lim dim tính chuyện bắt chuột.|mèo|cậu mèo|con mèo
+Bác trống trường nghỉ ngơi suốt mùa hè.|trống|trống trường|bác trống
+Bạn sẻ nhỏ ríu rít chào em.|sẻ|chim sẻ|sẻ nhỏ|bạn sẻ
+Cô nắng ghé thăm lớp học.|nắng|cô nắng`.split("\n").map(l=>{const[s,...a]=l.split("|");return{s,a,m:/^(Chị|Ông|Bác|Cô|Anh|Chú|Cậu|Nàng|Thím|Bạn) /.test(s)?0:1}});
+const TALK=["Trâu ơi, ra đồng cùng tớ nhé!","Gió ơi, thổi nhẹ thôi nhé!","Mưa ơi, đừng rơi nữa nhé!","Mèo con ơi, dậy chơi với tớ đi!","Trăng ơi, từ đâu đến thế?","Bút ơi, giúp tớ viết thật đẹp nhé!","Cây ơi, mau lớn lên nhé!","Chim ơi, hát cho tớ nghe đi!","Sách ơi, kể chuyện cho tớ nhé!","Nắng ơi, sưởi ấm cho bà tớ nhé!"];
+const BOTH=sp("Chị mây mặc chiếc áo trắng như bông.|Ông trăng tròn như quả bóng.|Bác phượng đội chiếc mũ đỏ như lửa.|Cô gió hát hay như ca sĩ.|Chú gà trống oai vệ như một vị tướng.|Anh tre đứng gác như người lính.|Chị liễu xoã mái tóc mềm như suối.|Cậu mèo nhanh nhẹn như một vận động viên.|Bà chuối che chở đàn con như người mẹ hiền.|Ông mặt trời đỏ như quả cầu lửa.|Cô hoa hồng đẹp như nàng công chúa.|Chú ve ca hát như một nghệ sĩ.|Bác bàng xoè tay như chiếc ô.|Chị ong chăm chỉ như cô công nhân.|Cậu gió chạy nhanh như ngựa phi.|Nàng trăng hiền dịu như cô Tấm.");
+const NONE=sp("Mẹ em là bác sĩ.|Bố em là công nhân.|Đàn gà ăn thóc ngoài sân.|Con mèo nằm dưới bếp.|Sân trường có nhiều cây xanh.|Em quét nhà giúp mẹ.|Hoa đào nở vào mùa xuân.|Vườn nhà em trồng nhiều loại cây như cam, bưởi.|Con sông chảy qua làng em.|Trời hôm nay rất nóng.|Chúng em đang học bài.|Lá cây rụng đầy sân.|Cô Lan là hàng xóm của em.|Em thích các môn như Toán, Vẽ.|Đàn cá bơi trong bể.|Chiếc bàn này làm bằng gỗ.|Bạn Nam cao và gầy.|Mùa hè, ve kêu râm ran.|Bác nông dân gặt lúa.|Quyển vở của em có bìa màu xanh.");
+/* vế đầu | đáp án đúng */
+const TN=`Đẹp như|tiên
+Chậm như|rùa
+Nhanh như|chớp
+Trắng như|tuyết
+Đen như|than
+Hiền như|Bụt
+Khoẻ như|voi
+Nhát như|thỏ đế
+Dữ như|cọp
+Cao như|núi
+Đỏ như|gấc
+Cay như|ớt
+Chua như|giấm
+Ngọt như|mía lùi
+Nhẹ như|lông hồng
+Cứng như|thép
+Đông như|kiến
+Gầy như|hạc
+Xanh như|tàu lá
+Vắng như|chùa Bà Đanh
+Hôi như|cú
+Học như|vẹt
+Vui như|Tết
+Im như|thóc
+Lạnh như|băng
+Nóng như|lửa
+Rối như|tơ vò
+Ướt như|chuột lột
+Run như|cầy sấy
+Nặng như|chì`.split("\n").map(l=>l.split("|"));
+const OR=["Mặt trăng tròn như cái đĩa.","Ông mặt trời thức dậy sớm.","Mặt hồ phẳng như tấm gương.","Chị gió dạo chơi khắp xóm.","Hoa phượng đỏ rực như lửa.","Bác gà trống gọi cả làng dậy.","Tóc bà trắng như cước.","Chú ong cần mẫn đi tìm mật.","Cánh diều cong như lưỡi liềm.","Anh đom đóm xách đèn đi gác.","Nước biển xanh như ngọc bích.","Bác đồng hồ nhắc em đi học.","Đôi mắt bé đen như hạt nhãn.","Cô nắng ghé thăm lớp học.","Bộ lông mèo mượt như nhung.","Nàng xuân khoác áo mới cho khu vườn.","Cây cau thẳng tựa cột nhà.","Thím vịt bầu trò chuyện cùng đàn con.","Tiếng sáo du dương tựa tiếng hát.","Bông hồng mỉm cười trong nắng."];
+build=function(){const EX=old(),r=rng(31012027),seen=new Set();EX[3]=[];
+ const n=m=>r()*m|0,mixc=a=>mix(a.slice(),r);
+ const add=(L,make)=>{for(let i=0;i<300;i++){const q=make();q.id=hid(q);if(!seen.has(q.id)){seen.add(q.id);L.push(q);return}}throw new Error("thiếu dữ liệu CĐ3")};
+ const ssText=x=>`${x[0]} ${x[1]} ${x[2]} ${x[3]}.`;
+ const dSS=deck(SS.map(ssText),r),dNH=deck(NH.map(x=>x.s),r),dB=deck(BOTH,r),dN=deck(NONE,r),part=deck(SS,r),who=deck(NH,r),tn=deck(TN,r),talk=deck(TALK,r),or=deck(OR,r);
+ const src=[dSS,dNH,dB,dN],LB=["So sánh","Nhân hoá","Cả so sánh và nhân hoá","Không dùng biện pháp nào"];
+ const WHY=["Câu đối chiếu hai sự vật bằng từ so sánh, nên là so sánh.","Sự vật được gọi, tả hoặc trò chuyện như với người, nên là nhân hoá.","Sự vật vừa được gọi, tả như người, vừa được đem so sánh.","Câu chỉ kể, tả hoặc giới thiệu bình thường; chữ “là”, “như” (kể ví dụ) không phải lúc nào cũng là so sánh."];
+ for(let d=0;d<10;d++){const L=[];
+  const kinds=mixc([0,0,1,1,d%2?2:3,d%2?3:2]);
+  kinds.forEach(k=>add(L,()=>({t:3,type:"m",k:k===1?"nh":"ss",q:`Câu “${src[k]()}” dùng biện pháp nào?`,o:LB,a:k,w:WHY[k]})));
+  for(let i=0;i<4;i++){const k=i%2;add(L,()=>{const x=src[k](),o=take(dN,2).concat(src[1-k]()),p=n(4);o.splice(p,0,x);return{t:3,type:"m",k:k?"nh":"ss",q:`Câu nào có hình ảnh ${k?"nhân hoá":"so sánh"}?`,o,a:p,w:`“${x}” ${WHY[k].toLowerCase()}`}})}
+  for(let i=0;i<4;i++){const k=i%2;add(L,()=>{const yes=take(src[k],2),no=[dN(),src[1-k](),dN()],o=mixc([...new Set(yes.concat(no))]);return{t:3,type:"x",k:k?"nh":"ss",q:`Chọn TẤT CẢ câu có hình ảnh ${k?"nhân hoá":"so sánh"}.`,o,a:yes.map(v=>o.indexOf(v)).sort(),w:`Các câu có ${k?"nhân hoá":"so sánh"}: ${yes.join(" ")}`}})}
+  for(let i=0;i<2;i++)add(L,()=>{const it=mixc([[dSS(),"0"],[dSS(),"0"],[dNH(),"1"],[dNH(),"1"],[dN(),"2"]]);return{t:3,type:"g",k:"ss",q:"Xếp mỗi câu vào đúng nhóm.",gr:["So sánh","Nhân hoá","Không dùng"],it,w:"So sánh: đối chiếu hai sự vật. Nhân hoá: gọi, tả vật như người. Câu còn lại chỉ kể, tả bình thường."}});
+  for(let i=0;i<5;i++){const j=(i+d)%3;add(L,()=>{const x=part(),s=ssText(x),ask=["từ dùng để so sánh","sự vật được đem ra để so sánh (đứng sau từ so sánh)","từ ngữ chỉ đặc điểm được so sánh"][j],a=[x[2],x[3],x[1]][j];const bare=a.replace(/^(hai cái|cái|tấm|chiếc|con|quả|ngọn|tiếng|trái|màu|đốm) /,""),short={"đỏ rực":"đỏ","vàng óng":"vàng","trắng đều":"trắng","xoè rộng":"rộng","xanh mượt":"xanh","rắn chắc":"chắc|rắn"}[a];const alt=j===1?a+"|"+bare:j===2&&short?a+"|"+short:a;return{t:3,type:"f",k:"ss",q:`Trong câu “${s}”, hãy gõ ${ask}.`,a:alt,w:`${x[0]} (sự vật 1) · ${x[1]} (đặc điểm) · ${x[2]} (từ so sánh) · ${x[3]} (sự vật 2).`}})}
+  for(let i=0;i<3;i++)add(L,()=>{const x=who();return{t:3,type:"f",k:"nh",q:`Trong câu “${x.s}”, sự vật nào được nhân hoá?`,a:x.a.join("|"),w:`“${x.a[0]}” không phải người nhưng được ${x.m?"tả bằng hoạt động, đặc điểm":"gọi và tả"} như người.`}});
+  for(let i=0;i<3;i++)add(L,()=>{const x=tn(),o=[x[1]];while(o.length<4){const y=TN[n(TN.length)][1];if(!o.includes(y)&&!({"Đỏ như":"lửa","Hiền như":"tiên"}[x[0]]===y))o.push(y)}const s=mixc(o);return{t:3,type:"m",k:"ss",q:`Điền vào thành ngữ so sánh: “${x[0]} ___”.`,o:s,a:s.indexOf(x[1]),w:`Thành ngữ quen dùng: ${x[0].toLowerCase()} ${x[1]}.`}});
+  add(L,()=>{const j=(d%2)?2:0,s=j?talk():NH.filter(x=>x.m===0)[n(NH.filter(x=>x.m===0).length)].s;return{t:3,type:"m",k:"nh",q:`Câu “${s}” nhân hoá bằng cách nào?`,o:["Gọi vật bằng từ dùng để gọi người","Trò chuyện với vật như với người"],a:j?1:0,w:j?"Câu nói thẳng với vật như đang nói với một người bạn.":"Vật được gọi bằng từ xưng hô của người (ông, bà, cô, chú, anh, chị…)."}});
+  for(let i=0;i<2;i++){const s=or(),t2=mixc(s.split(" "));add(L,()=>({t:3,type:"o",k:"ss",q:"Xếp các tiếng thành câu hoàn chỉnh.",tk:t2,a:s,w:"Tìm tiếng viết hoa để mở đầu, tiếng có dấu chấm để kết thúc, rồi ghép cho câu có nghĩa."}))}
+  EX[3].push(mix(L,r))}
+ return EX}})();
+
 /* hiệu ứng âm thanh tự tạo bằng WebAudio, không cần file ngoài */
 const SFX=(()=>{const K="snapstudy_sound";let ac=null,on=true;try{on=localStorage.getItem(K)!=="off"}catch(e){}
  function tone(f,at,len,type="sine",vol=.18,to){const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
@@ -252,7 +382,7 @@ let DB={ver:2,users:{},cur:null};
 try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){memOnly=true}
 let S=DB.cur&&DB.users[DB.cur]||null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){memOnly=true}};
-const TOP=TOPICS.slice(0,2);
+const TOP=TOPICS.slice(0,3);
 function pinHash(u,p){let h=5381;for(const c of u+"|"+p)h=(h*33+c.charCodeAt(0))|0;return String(h>>>0)}
 /* dữ liệu của bản cũ (chưa có tài khoản) chuyển vào tài khoản đầu tiên */
 function migrate(acc){try{const o=JSON.parse(localStorage.getItem(OLD)||"null");if(!o||DB.migrated)return;Q.forEach(q=>{let h=0;const s=q.t+q.type+q.q+JSON.stringify(q.o||q.it||q.tk||q.a);for(const c of s)h=(h*31+c.charCodeAt(0))|0;const id="q"+(h>>>0);if(o.wrong&&o.wrong[id])acc.wrong[id]=Object.assign({},o.wrong[id],{q:Object.assign({},q,{id})})});acc.hist=(o.hist||[]).concat(acc.hist);DB.migrated=true}catch(e){}}
