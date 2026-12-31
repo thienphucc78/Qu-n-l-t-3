@@ -353,6 +353,120 @@ build=function(){const EX=old(),r=rng(31012027),seen=new Set();EX[3]=[];
   EX[3].push(mix(L,r))}
  return EX}})();
 
+/* Chuyên đề 4 (chính tả) và 5 (vốn từ). Sinh riêng, không làm đổi các đề cũ */
+(()=>{const old=build;
+/* từ đúng, phần trong [] là chỗ hay sai : cách viết sai */
+const CT=[
+["ch hay tr","[ch]ăm chỉ:tr|[tr]ường học:ch|[ch]ong chóng:tr|[tr]ong trẻo:ch|[ch]ăn nuôi:tr|[tr]ồng trọt:ch|[ch]ạy nhảy:tr|[tr]uyền thống:ch|[ch]ia sẻ:tr|[tr]ung thực:ch|[ch]ịu khó:tr|[tr]í tuệ:ch|[ch]uồn chuồn:tr|[tr]ang vở:ch|[ch]ơi đùa:tr|[tr]ăng rằm:ch|[ch]ào hỏi:tr|[tr]ò chơi:ch|[ch]uyên cần:tr|[tr]iển lãm:ch"],
+["s hay x","[s]uy nghĩ:x|[x]inh xắn:s|[s]ạch sẽ:x|[x]uất sắc:s|[s]ẵn sàng:x|[x]ôn xao:s|mùa [x]uân:s|ngôi [s]ao:x|[x]e đạp:s|[s]ân trường:x|[x]anh biếc:s|[s]inh hoạt:x|[x]óm làng:s|[s]ung sướng:x|[x]ây dựng:s|[s]ức khoẻ:x|[x]ếp hàng:s|học [s]inh:x|[x]à phòng:s|[s]iêng năng:x"],
+["r, d hay gi","[r]ộn ràng:d|[d]ịu dàng:r|[gi]ản dị:d|[r]ực rỡ:d|[d]ũng cảm:gi|[gi]a đình:d|[r]óc rách:d|[d]ạy học:r|[gi]úp đỡ:d|[r]ì rào:d|[d]ạo chơi:r|[gi]ữ gìn:d|[r]un rẩy:d|[d]òng sông:gi|[gi]ảng bài:d|[d]ân tộc:r|[gi]ọt sương:d|cô [gi]áo:d|[r]ạng rỡ:d|tờ [gi]ấy:d"],
+["l hay n","[l]ấp lánh:n|[n]o nê:l|[l]ễ phép:n|[n]ăng động:l|[l]ung linh:n|[n]ải chuối:l|[l]ắng nghe:n|[n]ô đùa:l|[l]ao động:n|[n]óng nực:l|[l]àng quê:n|[n]ước sạch:l|[l]úa chín:n|[n]ụ cười:l|[l]ạnh lẽo:n|[n]ương rẫy:l"],
+["dấu hỏi hay dấu ngã","vui [vẻ]:vẽ|[vẽ] tranh:vẻ|sạch [sẽ]:sẻ|chim [sẻ]:sẽ|[kỉ] niệm:kĩ|[kĩ] sư:kỉ|giúp [đỡ]:đở|[dũng] cảm:dủng|[sửa] chữa:sữa|hộp [sữa]:sửa|[bổ] ích:bỗ|[cởi] mở:cỡi|suy [nghĩ]:nghỉ|[nghỉ] hè:nghĩ|[khẳng] định:khẵng|[hãnh] diện:hảnh|[bỡ] ngỡ:bở|[lễ] phép:lể|quyển [vở]:vỡ|đổ [vỡ]:vở|[dễ] dàng:dể|[vững] chắc:vửng|[cẩn] thận:cẫn|[bảo] vệ:bão|cơn [bão]:bảo|[mỗi] ngày:mổi|[rảnh] rỗi:rãnh"],
+["vần","hiểu b[iết]:iếc|bữa t[iệc]:iệt|con h[ươu]:iêu|b[ưu] điện:iu|về h[ưu]:iu|ốc b[ươu]:iêu|cá b[iệt]:iệc|kh[uỷu] tay:uỷ|đêm kh[uya]:uy|l[ưu] loát:iu|tuy[ệt] vời:ệc|công v[iệc]:iệt|Tiếng V[iệt]:iệc|thân th[iết]:iếc|t[iếc] nuối:iết|b[uổi] sáng:ủi|quả ch[uối]:úi"],
+["c/k, g/gh hay ng/ngh","[k]ể chuyện:c|[c]on kiến:k|[gh]i nhớ:g|[g]à trống:gh|[ngh]e giảng:ng|[ng]oan ngoãn:ngh|[k]iên trì:c|[gh]ế đá:g|[g]ọn gàng:gh|[ngh]iêm túc:ng|[ng]ôi nhà:ngh|[k]ính yêu:c|[gh]é thăm:g|[ngh]ỉ ngơi:ng|[ng]ọt ngào:ngh|[k]ẹo ngọt:c|[c]ủ khoai:k"]];
+const PAIRS=CT.flatMap(([g,s])=>s.split("|").map(x=>{const [a,bad]=x.split(":"),m=a.match(/^(.*)\[(.+)\](.*)$/);return{g,ok:m[1]+m[2]+m[3],no:m[1]+bad+m[3],blank:m[1]+"___"+m[3],r:m[2],w:bad}}));
+const NAMES=sp("Trần Hưng Đạo|Võ Thị Sáu|Hồ Gươm|Bạch Đằng|Lý Thường Kiệt|Ngô Quyền|Hai Bà Trưng|Đinh Bộ Lĩnh|Trần Quốc Toản|Nguyễn Hiền|Đà Nẵng|Cần Thơ|Sông Hương|Trường Sơn|Phú Quốc|Vịnh Hạ Long|Nguyễn Trãi|Lê Lợi|Kim Đồng|Điện Biên Phủ");
+const SYN=`chăm chỉ,siêng năng,cần cù
+dũng cảm,gan dạ,can đảm
+to,lớn
+đất nước,tổ quốc,giang sơn
+hiền,lành
+xinh,đẹp
+bao la,mênh mông,bát ngát
+giúp đỡ,hỗ trợ
+vui,mừng,phấn khởi
+nhỏ,bé
+bảo vệ,giữ gìn
+thật thà,trung thực
+ước mơ,mơ ước
+kiên trì,bền bỉ
+yêu thương,yêu mến
+nhanh,lẹ
+buồn,rầu rĩ
+học tập,học hành
+xây dựng,kiến thiết
+im lặng,yên tĩnh
+nhân ái,nhân hậu
+khen,tuyên dương
+chết đuối,đuối nước
+phụ huynh,cha mẹ
+thiếu nhi,trẻ em
+ăn,xơi
+chọn,lựa
+nhìn,ngắm
+chuyên chở,vận chuyển
+sợ,hãi`.split("\n").map(l=>l.split(","));
+const CLASH=[["to","bao la"],["nhân ái","yêu thương","hiền"],["im lặng","hiền"]];
+const ANT=`cao,thấp|nhanh,chậm|sáng,tối|đoàn kết,chia rẽ|thật thà,dối trá|rộng,hẹp|nóng,lạnh|dài,ngắn|khen,chê|cẩn thận,cẩu thả|hiền lành,độc ác|đông đúc,thưa thớt|chăm chỉ,lười biếng|dũng cảm,hèn nhát|vui,buồn|mở,đóng|sạch sẽ,bẩn thỉu|giàu,nghèo|cứng,mềm|nặng,nhẹ|già,trẻ|khó,dễ|xa,gần|sớm,muộn|đầy,vơi|thắng,thua|yêu,ghét|ồn ào,yên tĩnh|khoẻ mạnh,ốm yếu|nông,sâu|thành công,thất bại|khiêm tốn,kiêu căng|gầy,béo|trên,dưới|đúng,sai|mới,cũ`.split("|").map(l=>l.split(",")).flatMap(([a,b])=>[[a,b],[b,a]]);
+const TOPIC=[["trung thực","thật thà|ngay thẳng|chính trực|thành thật|trung thực"],["ước mơ","mơ ước|khát vọng|hoài bão|ước ao|mong ước"],["ý chí, nghị lực","kiên trì|bền bỉ|quyết tâm|kiên cường|vững chí"],["nhân hậu, đoàn kết","đùm bọc|cưu mang|che chở|nhân ái|yêu thương"],["thiên nhiên","núi rừng|biển cả|sông suối|đồng cỏ|thác nước"],["đồ dùng học tập","bút mực|thước kẻ|quyển vở|cục tẩy|bảng con"],["nghề nghiệp","bác sĩ|công nhân|nông dân|kĩ sư|giáo viên"],["niềm vui","hân hoan|phấn khởi|vui vẻ|sung sướng|hớn hở"]].map(([n,s])=>[n,sp(s)]);
+const G=sp("sách vở|xe đạp|nhà cửa|bàn ghế|quần áo|hoa quả|đất nước|sông núi|học tập|yêu thương|cha mẹ|ông bà|anh em|trường lớp|sân trường|bút mực|ruộng đồng|làng xóm|bánh kẹo|thầy trò|xe máy|máy bay|quê hương|giúp đỡ|mưa gió");
+const LAY=sp("long lanh|lao xao|rì rào|lấp lánh|xinh xinh|chăm chỉ|lung linh|rực rỡ|rì rầm|thì thầm|lom khom|chót vót|bập bùng|xôn xao|líu lo|khúc khích|mênh mông|bát ngát|ngoan ngoãn|lác đác|lênh đênh|lủng lẳng|thướt tha|ríu rít|róc rách");
+const COMP=`quê|hương|bão,tâm,trì
+nhân|ái|trì,kết,nắng
+kiên|trì|hương,bão,phúc
+đoàn|kết|hương,trì,bão
+trung|thực|hương,bão,phúc
+hoài|bão|kết,trì,thực
+khát|vọng|kết,trì,hương
+quyết|tâm|hương,bão,phúc
+đùm|bọc|trì,hương,vọng
+cưu|mang|hương,thực,vọng
+hạnh|phúc|trì,bão,kết
+siêng|năng|kết,hương,vọng
+cần|cù|hương,bão,phúc
+khiêm|tốn|hương,bão,kết
+lễ|phép|trì,bão,vọng
+chăm|sóc|hương,bão,vọng
+thân|thiện|trì,bão,cù
+giang|sơn|trì,kết,phép
+tổ|quốc|trì,bão,phép
+dũng|cảm|hương,trì,phúc`.split("\n").map(l=>l.split("|"));
+const CTX=`Em có ___ trở thành bác sĩ.|ước mơ|trung thực,đùm bọc,tự trọng
+Bạn Nam rất ___, nhặt được của rơi đem trả.|trung thực|lười biếng,ồn ào,cẩu thả
+Bài toán khó nhưng em ___ làm cho xong.|quyết tâm|chán nản,bỏ dở,quên mất
+Anh em phải biết ___ lẫn nhau.|đùm bọc|ganh tị,xa lánh,trách móc
+Nhờ ___ luyện tập, chữ em đẹp hẳn lên.|kiên trì|lười biếng,cẩu thả,vội vàng
+Cánh đồng lúa rộng ___.|mênh mông|chật chội,chót vót,khúc khích
+Đỉnh núi cao ___.|chót vót|mênh mông,long lanh,lao xao
+Giọt sương ___ trên lá.|long lanh|chót vót,khúc khích,lom khom
+Tiếng suối chảy ___.|róc rách|lom khom,chót vót,lủng lẳng
+Các bạn nhỏ cười ___.|khúc khích|róc rách,chót vót,bát ngát
+Bà ___ nhặt rau ngoài sân.|lom khom|chót vót,long lanh,mênh mông
+Chim hót ___ trên cành.|líu lo|lom khom,bát ngát,lủng lẳng
+Chú bộ đội ___ canh giữ biển đảo.|dũng cảm|hèn nhát,lười biếng,cẩu thả
+Được điểm mười, em vô cùng ___.|phấn khởi|buồn bã,lo lắng,sợ hãi
+Học sinh cần ___ với thầy cô.|lễ phép|kiêu căng,thờ ơ,dối trá
+Chúng ta cần ___ môi trường.|bảo vệ|phá hoại,làm bẩn,bỏ mặc
+Lá cờ đỏ ___ trong nắng.|rực rỡ|ảm đạm,khúc khích,lom khom
+Quả cam ___ trên cành.|lủng lẳng|khúc khích,róc rách,lom khom`.split("\n").map(l=>l.split("|"));
+build=function(){const EX=old(),r=rng(31122026),seen=new Set();EX[4]=[];EX[5]=[];
+ const n=m=>r()*m|0,mixc=a=>mix(a.slice(),r);
+ const add=(L,make)=>{for(let i=0;i<400;i++){const q=make();q.id=hid(q);if(!seen.has(q.id)){seen.add(q.id);L.push(q);return}}throw new Error("thiếu dữ liệu CĐ4-5")};
+ const one=(t,k,q,right,wrongs,w)=>{const o=mixc([right,...wrongs]);return{t,type:"m",k,q,o,a:o.indexOf(right),w}};
+ const many=(t,k,q,yes,no,w)=>{const o=mixc([...yes,...no]);return{t,type:"x",k,q,o,a:yes.map(v=>o.indexOf(v)).sort(),w}};
+ const some=(arr,k,not=[])=>take(deck(arr.filter(x=>!not.includes(x)),r),k);
+ const p1=deck(PAIRS,r),p2=deck(PAIRS,r),p3=deck(PAIRS,r),nm=deck(NAMES,r);
+ const syn=deck(SYN,r),ant=deck(ANT,r),tp=deck(TOPIC,r),g=deck(G,r),lay=deck(LAY,r),co=deck(COMP,r),cx=deck(CTX,r);
+ for(let d=0;d<10;d++){let L=[];
+  for(let i=0;i<8;i++)add(L,()=>{const x=p1(),w=take(p3,4).filter(y=>y!==x).slice(0,3).map(y=>y.no);return one(4,"ct","Từ nào viết đúng chính tả?",x.ok,w,`Viết đúng là “${x.ok}” (chú ý ${x.g}).`)});
+  for(let i=0;i<6;i++)add(L,()=>{const x=p2(),w=take(p3,4).filter(y=>y!==x).slice(0,3).map(y=>y.ok);return one(4,"ct","Từ nào viết SAI chính tả?",x.no,w,`“${x.no}” viết sai, phải viết “${x.ok}” (chú ý ${x.g}). Ba từ còn lại viết đúng.`)});
+  for(let i=0;i<4;i++)add(L,()=>{const a=take(p3,5),k=2+n(2),yes=a.slice(0,k),no=a.slice(k,4+n(2));return many(4,"ct","Chọn TẤT CẢ từ viết đúng chính tả.",yes.map(x=>x.ok),no.map(x=>x.no),`Sửa lại: ${no.map(x=>x.no+" → "+x.ok).join("; ")}.`)});
+  for(let i=0;i<8;i++)add(L,()=>{const x=p1(),o=mixc([x.r,x.w]);return{t:4,type:"m",k:"ct",q:`Điền vào chỗ trống: “${x.blank}”.`,o,a:o.indexOf(x.r),w:`Viết đúng là “${x.ok}”.`}});
+  for(let i=0;i<2;i++)add(L,()=>{const a=take(p2,6),it=mixc(a.map((x,j)=>j<3?[x.ok,"0"]:[x.no,"1"]));return{t:4,type:"g",k:"ct",q:"Xếp mỗi từ vào đúng nhóm.",gr:["Viết đúng","Viết sai"],it,w:`Sửa lại: ${a.slice(3).map(x=>x.no+" → "+x.ok).join("; ")}.`}});
+  for(let i=0;i<2;i++)add(L,()=>{const s=nm(),p=s.split(" "),low=w=>w.toLowerCase();const bad=[p.map((w,j)=>j===1?low(w):w).join(" "),p.map((w,j)=>j===0?low(w):w).join(" "),p.map((w,j)=>j===p.length-1?low(w):w).join(" ")];return one(4,"ct","Cách viết tên riêng nào đúng?",s,[...new Set(bad.concat(low(s)))].slice(0,3),"Tên người, tên địa lí Việt Nam viết hoa chữ cái đầu của mỗi tiếng.")});
+  EX[4].push(mix(L,r));
+  L=[];
+  const flat=not=>SYN.filter(a=>a!==not&&!CLASH.some(c=>c.includes(a[0])&&c.includes(not[0]))).map(a=>a[n(a.length)]);
+  for(let i=0;i<7;i++)add(L,()=>{const a=syn(),[x,y]=mixc(a);return one(5,"dn",`Từ nào đồng nghĩa với “${x}”?`,y,some(flat(a),3),`“${x}” và “${y}” có nghĩa giống hoặc gần giống nhau.`)});
+  for(let i=0;i<7;i++)add(L,()=>{const [x,y]=ant(),friends=SYN.find(a=>a.includes(y))||[];const pool=ANT.map(p=>p[1]).filter(w=>w!==x&&w!==y&&!friends.includes(w)&&!["nhỏ","bé"].includes(w));return one(5,"tn",`Từ nào trái nghĩa với “${x}”?`,y,some(pool,3),`“${x}” trái nghĩa với “${y}”.`)});
+  for(let i=0;i<4;i++)add(L,()=>{const a=tp();let b;do{b=TOPIC[4+n(3)]}while(b===a);const x=b[1][n(5)];return one(5,"nt","Từ nào KHÔNG cùng nhóm với các từ còn lại?",x,some(a[1],3),`Ba từ kia cùng nói về ${a[0]}; “${x}” nói về ${b[0]}.`)});
+  for(let i=0;i<4;i++)add(L,()=>{const isLay=i%2,k=2+n(2),yes=take(isLay?lay:g,k),no=take(isLay?g:lay,5-k);return many(5,"nt",`Chọn TẤT CẢ ${isLay?"từ láy":"từ ghép"}.`,yes,no,isLay?"Từ láy có các tiếng giống nhau về âm đầu, vần hoặc cả hai.":"Từ ghép có các tiếng quan hệ với nhau về nghĩa.")});
+  for(let i=0;i<2;i++)add(L,()=>{const it=mixc(take(g,3).map(x=>[x,"0"]).concat(take(lay,3).map(x=>[x,"1"])));return{t:5,type:"g",k:"nt",q:"Xếp mỗi từ vào đúng nhóm.",gr:["Từ ghép","Từ láy"],it,w:"Từ ghép: các tiếng quan hệ về nghĩa. Từ láy: các tiếng giống nhau về âm."}});
+  for(let i=0;i<3;i++)add(L,()=>{const [a,b,w]=co();return one(5,"nt",`Ghép tiếng để thành từ có nghĩa: “${a} ___”.`,b,w.split(","),`Ta có từ “${a} ${b}”.`)});
+  for(let i=0;i<3;i++)add(L,()=>{const [s,a,w]=cx();return one(5,"nt",`Chọn từ điền vào câu: “${s}”`,a,w.split(","),`Từ hợp nghĩa nhất là “${a}”.`)});
+  EX[5].push(mix(L,r))}
+ return EX}})();
+
 /* hiệu ứng âm thanh tự tạo bằng WebAudio, không cần file ngoài */
 const SFX=(()=>{const K="snapstudy_sound";let ac=null,on=true;try{on=localStorage.getItem(K)!=="off"}catch(e){}
  function tone(f,at,len,type="sine",vol=.18,to){const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
@@ -382,7 +496,7 @@ let DB={ver:2,users:{},cur:null};
 try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){memOnly=true}
 let S=DB.cur&&DB.users[DB.cur]||null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){memOnly=true}};
-const TOP=TOPICS.slice(0,3);
+const TOP=TOPICS.slice(0,5);
 function pinHash(u,p){let h=5381;for(const c of u+"|"+p)h=(h*33+c.charCodeAt(0))|0;return String(h>>>0)}
 /* dữ liệu của bản cũ (chưa có tài khoản) chuyển vào tài khoản đầu tiên */
 function migrate(acc){try{const o=JSON.parse(localStorage.getItem(OLD)||"null");if(!o||DB.migrated)return;Q.forEach(q=>{let h=0;const s=q.t+q.type+q.q+JSON.stringify(q.o||q.it||q.tk||q.a);for(const c of s)h=(h*31+c.charCodeAt(0))|0;const id="q"+(h>>>0);if(o.wrong&&o.wrong[id])acc.wrong[id]=Object.assign({},o.wrong[id],{q:Object.assign({},q,{id})})});acc.hist=(o.hist||[]).concat(acc.hist);DB.migrated=true}catch(e){}}
@@ -477,4 +591,3 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,v=Obj
 
 function soundBtn(){const b=$("#snd");b.textContent=SFX.on?"🔊":"🔇";b.setAttribute("aria-pressed",SFX.on);b.setAttribute("aria-label",SFX.on?"Tắt âm thanh":"Bật âm thanh")}
 soundBtn();
-resume();</script></body></html>
